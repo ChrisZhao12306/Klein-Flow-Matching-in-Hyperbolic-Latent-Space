@@ -128,6 +128,7 @@ def fixed_hyperparameters(spec: SearchSpec, options) -> Dict:
         "epoch_number": options.epoch_number,
         "epoch_diff": options.epoch_diff,
         "flow_integrator": "heun",
+        "flow_ptransp": getattr(options, "flow_ptransp", "lorentz"),
         "directed": False,
         "bfsOrdering": False,
         "node_feat_mode": "struct",
@@ -313,6 +314,11 @@ def build_parser(spec: SearchSpec) -> argparse.ArgumentParser:
         description=f"Klein Flow hyperparameter search for {spec.dataset}"
     )
     parser.add_argument("--device", default="cuda:0")
+    parser.add_argument(
+        "--flow-ptransp", "--flow_ptransp", dest="flow_ptransp",
+        choices=("legacy", "lorentz"), default="lorentz",
+        help="parallel transport used by Heun sampling (default: lorentz)",
+    )
     parser.add_argument("--num-experiments", type=int, default=60)
     parser.add_argument("--epoch-number", type=int, default=2000)
     parser.add_argument("--epoch-diff", type=int, default=2000)

@@ -17,7 +17,7 @@ config_args = {'encoder_training': {'lr': (0.0001, 'learning rate'),
                                                  'standardized flow matching space'),
                                'flow_integrator': ('euler',
                                                    'numerical integrator for flow matching (euler or heun)'),
-                               'flow_ptransp': ('legacy',
+                               'flow_ptransp': ('lorentz',
                                                 'parallel transport used by Heun sampling '
                                                 '(legacy or lorentz)'),
                                'dit_hidden_dim': (512, 'hidden dimension for DiT model'),

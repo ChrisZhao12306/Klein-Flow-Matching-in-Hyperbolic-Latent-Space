@@ -2118,7 +2118,7 @@ def sample_and_decode(
             samples_klein = flow_model.sample_heun(
                 sampled_cond,
                 guidance_scale=guidance_scale,
-                ptransp_mode=getattr(args, 'flow_ptransp', 'legacy'),
+                ptransp_mode=getattr(args, 'flow_ptransp', 'lorentz'),
             )
         else:
             samples_klein = flow_model.sample(sampled_cond, guidance_scale=guidance_scale)

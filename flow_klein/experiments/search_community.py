@@ -21,6 +21,7 @@ FIXED_HYPERPARAMS = {
     'epoch_number': 2000,   # Encoder epochs
     'epoch_diff': 2000,     # Flow matching epochs
     'flow_integrator': 'heun',
+    'flow_ptransp': 'lorentz',
     # SynCommunity1000_origin consists of undirected graphs; forcing undirected decoder is more aligned.
     'directed': False,
     # BFS reordering can still introduce distribution shift on disconnected synthetic graphs.

@@ -1,4 +1,4 @@
-# KleinFlow
+# Klein Flow Matching in Hyperbolic Latent Space
 
 ## Installation
 
@@ -44,11 +44,35 @@ python scripts/train.py --dataset IMDBBINARY --device cuda:0
 python scripts/train.py --dataset MUTAG --device cuda:0
 ```
 
-Heun sampling uses the legacy parallel-transport implementation by default so
-existing experiment commands remain reproducible. Select analytic parallel
-transport along the connecting geodesic with:
+Heun sampling defaults to analytic parallel transport along the connecting
+geodesic (`lorentz`). Training and search configurations use this default and
+record the selected transport. To explicitly select Heun with Lorentz transport:
 
 ```bash
 python scripts/train.py --dataset MUTAG --device cuda:0 \
   --flow_integrator heun --flow_ptransp lorentz
 ```
+
+The MUTAG search launcher runs in the background and accepts the same choice:
+
+```bash
+bash scripts/MUTAG_hypsearch.sh --device cuda:0 --flow-ptransp lorentz
+```
+
+All dataset search launchers accept `--flow-ptransp` (or `--flow_ptransp`).
+For historical reproduction, explicitly select `--flow_ptransp legacy` in
+training or `--flow-ptransp legacy` in search. The legacy formula fails the
+same-point identity and is not exact geodesic parallel transport; the
+second-order accuracy statement for exact Riemannian Heun does not apply to it.
+
+## Tests
+
+With PyTorch, NumPy, tqdm, and pytest installed, run the CPU tests from the
+repository root:
+
+```bash
+python -m pytest tests
+```
+
+The tests cover transport identities, Heun dispatch, and training/search
+configuration propagation without running training or downloading datasets.

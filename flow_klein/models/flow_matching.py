@@ -179,7 +179,7 @@ class KleinFlowMatching(nn.Module):
         cond_code: torch.Tensor,
         steps: int = None,
         guidance_scale: float = None,
-        ptransp_mode: str = "legacy",
+        ptransp_mode: str = "lorentz",
     ) -> torch.Tensor:
         if ptransp_mode == "legacy":
             parallel_transport = self.klein.ptransp_legacy

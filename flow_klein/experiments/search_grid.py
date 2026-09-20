@@ -27,6 +27,7 @@ FIXED_HYPERPARAMS = {
     'epoch_number': 2000,    # Encoder epochs
     'epoch_diff': 2000,      # Flow matching epochs
     'flow_integrator': 'heun',
+    'flow_ptransp': 'lorentz',
     'node_feat_mode': 'struct',
     'flow_cond_dropout': 0.1,
     'use_cond_guidance': True,

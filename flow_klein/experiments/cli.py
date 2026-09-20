@@ -21,8 +21,8 @@ def run_random_search(dataset, argv):
     parser.add_argument('--search-seed', type=int, default=42)
     parser.add_argument(
         '--flow-ptransp', '--flow_ptransp',
-        dest='flow_ptransp', choices=('legacy', 'lorentz'), default='legacy',
-        help='parallel transport used by Heun sampling',
+        dest='flow_ptransp', choices=('legacy', 'lorentz'), default='lorentz',
+        help='parallel transport used by Heun sampling (default: lorentz)',
     )
     parser.add_argument('--log-dir', default=None)
     parser.add_argument('--results-file', default=None)

@@ -257,6 +257,8 @@ def generate_experiments(spec: SearchSpec, options) -> List[Dict]:
     rows, seen = [], set()
 
     def add(config, kind, source=None, changed=()):
+        # The selected transport applies to every trial, including copied anchors.
+        config = {**config, "flow_ptransp": fixed["flow_ptransp"]}
         key = tuple((k, config[k]) for k in spec.grid)
         if key in seen or config["dit_hidden_dim"] % config["dit_num_heads"]:
             return False
@@ -310,6 +312,7 @@ def fixed_hyperparameters(spec: SearchSpec, options) -> Dict:
             "epoch_number": options.epoch_number,
             "epoch_diff": options.epoch_diff,
             "flow_integrator": "heun",
+            "flow_ptransp": getattr(options, "flow_ptransp", "lorentz"),
             "directed": False,
             "bfsOrdering": False,
             "node_feat_mode": "struct",
@@ -529,6 +532,11 @@ def build_parser(spec: SearchSpec) -> argparse.ArgumentParser:
     devices = parser.add_mutually_exclusive_group()
     devices.add_argument("--device", help="One physical CUDA device, or cpu")
     devices.add_argument("--devices", nargs="+", help="Physical devices, e.g. cuda:1 cuda:2 cuda:3")
+    parser.add_argument(
+        "--flow-ptransp", "--flow_ptransp", dest="flow_ptransp",
+        choices=("legacy", "lorentz"), default="lorentz",
+        help="parallel transport used by Heun sampling (default: lorentz)",
+    )
     parser.add_argument("--num-experiments", type=int, default=spec.default_experiments)
     parser.add_argument("--epoch-number", type=int, default=2000)
     parser.add_argument("--epoch-diff", type=int, default=2000)

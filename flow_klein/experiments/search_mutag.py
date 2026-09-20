@@ -20,6 +20,7 @@ FIXED_HYPERPARAMS = {
     'epoch_number': 2000,    # Encoder epochs (smaller dataset)
     'epoch_diff': 2000,     # Flow matching epochs
     'flow_integrator': 'heun',
+    'flow_ptransp': 'lorentz',
     # MUTAG graphs are molecular and undirected.
     'directed': False,
     # BFS ordering is usually more stable for small graph datasets.
